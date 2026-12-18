@@ -1,4 +1,4 @@
-import { Component, reflectComponentType, signal } from '@angular/core';
+import { Component, reflectComponentType, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { JFormFieldComponent } from './form-field.component';
@@ -22,6 +22,7 @@ describe('JFormFieldComponent public contract', () => {
 
 @Component({
   imports: [ReactiveFormsModule, JFormFieldComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-form-field
     label="Email"
     hint="Work address"

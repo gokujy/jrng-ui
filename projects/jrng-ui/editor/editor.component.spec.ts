@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,6 +7,7 @@ import { JEditorComponent } from './editor.component';
 
 @Component({
   imports: [FormsModule, JEditorComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-editor [(ngModel)]="value" (valueChange)="emissions.push($event)" />`,
 })
 class NgModelHost {
@@ -16,6 +17,7 @@ class NgModelHost {
 
 @Component({
   imports: [ReactiveFormsModule, JEditorComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-editor [formControl]="control" />`,
 })
 class ReactiveHost {

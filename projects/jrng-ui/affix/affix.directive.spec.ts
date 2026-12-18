@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JAffixDirective } from './affix.directive';
 
 @Component({
   imports: [JAffixDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       [jAffix]="position()"

@@ -1,4 +1,4 @@
-import { Component, signal, ViewChild } from '@angular/core';
+import { Component, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   JSwipeActionsComponent,
@@ -14,6 +14,7 @@ import {
     JSwipeContentDirective,
     JSwipeEndActionsDirective,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-swipe-actions
       [disabled]="disabled()"

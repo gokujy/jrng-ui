@@ -8,7 +8,7 @@ Requirements:
 
 - Node.js 22.12 (the `.nvmrc` default), or Node 20.19+/24+ as allowed by `engines`;
 - npm 11;
-- Angular 21.2.x for the verified compatibility workflow.
+- Angular 22.x for the verified compatibility workflow.
 
 ```bash
 npm install

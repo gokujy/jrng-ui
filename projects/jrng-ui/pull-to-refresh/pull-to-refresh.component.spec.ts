@@ -1,10 +1,11 @@
-import { Component, PLATFORM_ID, signal, ViewChild } from '@angular/core';
+import { Component, PLATFORM_ID, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { JPanEvent } from 'jrng-ui/gesture';
 import { JPullToRefreshComponent } from './pull-to-refresh.component';
 
 @Component({
   imports: [JPullToRefreshComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-pull-to-refresh
       [disabled]="disabled()"

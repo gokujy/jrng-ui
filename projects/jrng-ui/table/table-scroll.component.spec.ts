@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JTableComponent } from './table.component';
@@ -6,6 +6,7 @@ import { JTableColumn, JTableRow } from './table.types';
 
 @Component({
   imports: [JTableComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div [attr.dir]="direction">
       <j-table

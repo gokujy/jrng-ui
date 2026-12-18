@@ -26,7 +26,7 @@ import { CodeBlockComponent } from '../docs/code-block.component';
       <section class="docs-section">
         <h2>Requirements and compatibility</h2>
         <p class="docs-lead">
-          The current release is verified with Angular 21.2.x. JRNG UI works with standalone
+          The current release is verified with Angular 22.x. JRNG UI works with standalone
           applications, SSR, Reactive Forms, and zoneless change detection.
         </p>
         <div class="j-table-wrap">
@@ -39,7 +39,11 @@ import { CodeBlockComponent } from '../docs/code-block.component';
             </thead>
             <tbody>
               <tr>
-                <td>0.1.2 (current)</td>
+                <td>0.2.0 (current)</td>
+                <td>Angular 22.x</td>
+              </tr>
+              <tr>
+                <td>0.1.2</td>
                 <td>Angular 21.2.x</td>
               </tr>
             </tbody>

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+### Changed
+
+- Upgraded to Angular 22.3 and TypeScript 6.0. The Angular peer range is now `>=22.0.0 <23.0.0`; stay on 0.1.2 for Angular 21.
+- Library components already use OnPush change detection, so Angular 22's new OnPush default does not change their behavior.
+
+### Fixed
+
+- Clean checkouts build again: the component inventory no longer requires the git-ignored `docs/` folder.
+- Registry and audit scripts read the inline `export declare class` output of Angular 22 packages, and API signatures no longer bleed into the next declaration.
+
 ## 0.1.2
 
 ### Changed

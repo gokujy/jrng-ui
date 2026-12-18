@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   JInplaceActionsDirective,
@@ -14,6 +14,7 @@ import {
     JInplaceContentDirective,
     JInplaceActionsDirective,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-inplace
       [(active)]="active"

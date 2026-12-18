@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JFileBrowserComponent } from './file-browser.component';
@@ -6,6 +6,7 @@ import { JFileBrowserItem } from './file-browser.types';
 
 @Component({
   imports: [JFileBrowserComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-file-browser
     [items]="items"
     [breadcrumbs]="breadcrumbs"

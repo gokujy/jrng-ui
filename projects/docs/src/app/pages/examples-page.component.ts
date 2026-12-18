@@ -11,7 +11,7 @@ import { CodeBlockComponent } from '../docs/code-block.component';
       <span class="j-page-eyebrow">Live examples</span>
       <h1>Copyable JRNG UI Angular examples</h1>
       <p>
-        These examples use published package imports and stable APIs. Copy them into an Angular 21.2
+        These examples use published package imports and stable APIs. Copy them into an Angular 22
         application after installing <code>jrng-ui</code>.
       </p>
     </header>

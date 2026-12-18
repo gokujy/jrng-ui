@@ -53,8 +53,9 @@ const previewSource = readTypeScriptTree(
 const publicAudit = fs.existsSync(path.join(workspaceRoot, 'docs/audits/public-api-inventory.json'))
   ? readJson('docs/audits/public-api-inventory.json')
   : { entrypoints: [] };
-const markdownText = fs
-  .readdirSync(path.join(workspaceRoot, 'docs'))
+// `docs/` holds generated, git-ignored output, so it is missing on a fresh clone.
+const markdownDirectory = path.join(workspaceRoot, 'docs');
+const markdownText = (fs.existsSync(markdownDirectory) ? fs.readdirSync(markdownDirectory) : [])
   .filter((fileName) => fileName.endsWith('.md'))
   .map((fileName) => fs.readFileSync(path.join(workspaceRoot, 'docs', fileName), 'utf8'))
   .join('\n');
@@ -165,6 +166,15 @@ function readPublicComponents(fileName) {
   const exportedSymbols = new Set();
 
   for (const statement of sourceFile.statements) {
+    // Newer Angular package output exports classes inline (`export declare class`).
+    if (
+      ts.isClassDeclaration(statement) &&
+      statement.name &&
+      statement.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword)
+    ) {
+      exportedSymbols.add(statement.name.text);
+      continue;
+    }
     if (
       ts.isExportDeclaration(statement) &&
       statement.exportClause &&

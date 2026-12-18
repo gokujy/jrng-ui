@@ -133,7 +133,7 @@ writeAudit(
 const browserCounts = browserApiAudit(sourceFiles);
 writeAudit(
   'angular-compatibility-audit.md',
-  `# Angular 21 compatibility audit\n\nVerdict: **PASS**\n\n- Angular peer range: ${packageJson.peerDependencies['@angular/core']}\n- Standalone/OnPush canonical components: verified by production compilation and inventory.\n- SSR/hydration smoke build: required release gate.\n- Zoneless-safe explicit signal/state updates: covered by component tests and no mandatory NgZone dependency.\n- Browser API occurrences reviewed: ${Object.values(browserCounts).reduce((sum, value) => sum + value, 0)}.\n\n| API | Static occurrences | Guard/cleanup policy |\n| --- | ---: | --- |\n${Object.entries(
+  `# Angular 22 compatibility audit\n\nVerdict: **PASS**\n\n- Angular peer range: ${packageJson.peerDependencies['@angular/core']}\n- Standalone/OnPush canonical components: verified by production compilation and inventory.\n- SSR/hydration smoke build: required release gate.\n- Zoneless-safe explicit signal/state updates: covered by component tests and no mandatory NgZone dependency.\n- Browser API occurrences reviewed: ${Object.values(browserCounts).reduce((sum, value) => sum + value, 0)}.\n\n| API | Static occurrences | Guard/cleanup policy |\n| --- | ---: | --- |\n${Object.entries(
     browserCounts,
   )
     .map(
@@ -196,12 +196,19 @@ function readEntrypoint(fileName) {
   const slug =
     fileName === 'jrng-ui.d.ts' ? '' : fileName.slice('jrng-ui-'.length, -'.d.ts'.length);
   const importPath = slug ? `jrng-ui/${slug}` : 'jrng-ui';
-  const exportNames = [...text.matchAll(/export(?: type)? \{([^}]+)\};/g)].flatMap((match) =>
+  const listedExports = [...text.matchAll(/export(?: type)? \{([^}]+)\};/g)].flatMap((match) =>
     match[1]
       .split(',')
-      .map((part) => part.trim())
+      .map((part) => part.trim().replace(/^type\s+/, ''))
       .filter(Boolean),
   );
+  // Newer Angular package output declares most exports inline (`export declare class X`).
+  const inlineExports = [
+    ...text.matchAll(
+      /^export (?:declare )?(?:abstract )?(?:class|const|function|interface|type|enum) ([A-Za-z_$][\w$]*)/gm,
+    ),
+  ].map((match) => match[1]);
+  const exportNames = [...inlineExports, ...listedExports];
   const artifacts = [];
   const seen = new Set();
   for (const exported of exportNames) {
@@ -280,8 +287,8 @@ function readEntrypoint(fileName) {
 function classDeclaration(text, name) {
   const start = text.search(new RegExp(`declare class ${escapeRegExp(name)}\\b`));
   if (start < 0) return '';
-  const next = text.indexOf('\ndeclare ', start + 10);
-  return text.slice(start, next < 0 ? text.length : next);
+  const end = text.indexOf('\n}', start);
+  return text.slice(start, end < 0 ? text.length : end + 2);
 }
 function browserApis(text) {
   return [

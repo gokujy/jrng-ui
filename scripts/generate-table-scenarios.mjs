@@ -280,7 +280,7 @@ const scenarios = Object.entries(families).flatMap(([family, names]) =>
   }),
 );
 
-const imports = `import { Component, input, Type } from '@angular/core';
+const imports = `import { Component, input, Type, ChangeDetectionStrategy } from '@angular/core';
 import { JButtonComponent } from 'jrng-ui/button';
 import { JAvatarComponent } from 'jrng-ui/avatar';
 import { JBadgeComponent } from 'jrng-ui/badge';
@@ -357,6 +357,7 @@ const declarations = Object.keys(families)
   selector: 'app-${family}-table-scenarios',
   imports: TABLE_DEMO_IMPORTS.${family},
   template: ${JSON.stringify(template)},
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class ${className} extends TableScenarioState {

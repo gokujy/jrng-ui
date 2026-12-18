@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { JSignatureComponent, JSignatureValue } from './signature.component';
 
 @Component({
   imports: [FormsModule, JSignatureComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-signature
       [(ngModel)]="value"

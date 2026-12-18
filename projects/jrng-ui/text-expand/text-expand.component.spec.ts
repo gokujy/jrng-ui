@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JTextExpandComponent } from './text-expand.component';
 
 @Component({
   imports: [JTextExpandComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-text-expand
     [text]="text"
     [collapsedLength]="length"

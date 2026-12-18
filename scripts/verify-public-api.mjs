@@ -103,10 +103,11 @@ try {
           target: 'ES2022',
           module: 'preserve',
           moduleResolution: 'bundler',
-          baseUrl: workspace,
+          // Registry, theme and style entrypoints are JSON/CSS exports without type declarations.
+          noUncheckedSideEffectImports: false,
           paths: {
-            'jrng-ui': ['dist/jrng-ui'],
-            'jrng-ui/*': ['dist/jrng-ui/*'],
+            'jrng-ui': [join(workspace, 'dist/jrng-ui')],
+            'jrng-ui/*': [join(workspace, 'dist/jrng-ui/*')],
           },
         },
         files: [join(temporaryDirectory, 'consumer.ts')],

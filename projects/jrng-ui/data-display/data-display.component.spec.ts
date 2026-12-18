@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { JDataDisplayComponent, JDataDisplayType } from './data-display.component';
 
 @Component({
   imports: [JDataDisplayComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-data-display
     label="Value"
     [type]="type()"

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { JEditorComponent } from 'jrng-ui/editor';
 import { JInputComponent } from 'jrng-ui/input';
@@ -17,6 +17,7 @@ import type { JTourService } from 'jrng-ui/tour';
     JMenuComponent,
     JSelectComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <main class="j-app">
       <h1>JRNG UI SSR smoke test</h1>

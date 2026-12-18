@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JTabComponent, JTabsComponent, JTabsVariant } from './tabs.component';
 
 @Component({
   imports: [JTabsComponent, JTabComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-tabs [variant]="variant" orientation="vertical">
     <j-tab header="Account">Account panel</j-tab>
     <j-tab header="Disabled" disabled>Disabled panel</j-tab>

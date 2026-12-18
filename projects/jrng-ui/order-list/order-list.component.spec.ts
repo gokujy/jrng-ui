@@ -1,4 +1,4 @@
-import { Component, reflectComponentType } from '@angular/core';
+import { Component, reflectComponentType, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JSelectionOptionSource } from 'jrng-ui/core';
@@ -6,6 +6,7 @@ import { JOrderListComponent, JOrderListReorderEvent } from './order-list.compon
 
 @Component({
   imports: [JOrderListComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-order-list [(value)]="value" [multiple]="multiple" (reorder)="reorderEvent = $event" />
   `,

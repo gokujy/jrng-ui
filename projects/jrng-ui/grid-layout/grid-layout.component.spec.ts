@@ -1,4 +1,4 @@
-import { Component, reflectComponentType } from '@angular/core';
+import { Component, reflectComponentType, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   JGridLayoutChange,
@@ -9,6 +9,7 @@ import {
 
 @Component({
   imports: [JGridLayoutComponent, JGridLayoutItemTemplateDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-grid-layout
       [columns]="4"

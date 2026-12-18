@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
 import {
@@ -10,6 +10,7 @@ import {
 
 @Component({
   imports: [JDragDirective, JDropListDirective, JDragHandleDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div jDropList [(data)]="customers" (dropped)="drops.push($event)">
       @for (customer of customers; track customer) {

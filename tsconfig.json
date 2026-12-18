@@ -4,12 +4,11 @@
   "compileOnSave": false,
   "compilerOptions": {
     "strict": true,
-    "baseUrl": ".",
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "paths": {
-      "jrng-ui": ["dist/jrng-ui"],
-      "jrng-ui/*": ["dist/jrng-ui/*"]
+      "jrng-ui": ["./dist/jrng-ui"],
+      "jrng-ui/*": ["./dist/jrng-ui/*"]
     },
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,

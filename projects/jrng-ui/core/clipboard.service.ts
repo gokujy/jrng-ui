@@ -62,7 +62,7 @@ export class JClipboardService {
     textarea.select();
     textarea.setSelectionRange(0, textarea.value.length);
 
-    let copied = false;
+    let copied: boolean;
     try {
       copied = this.documentRef.execCommand('copy');
     } finally {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JTableComponent } from './table.component';
@@ -29,6 +29,7 @@ interface OrderRow {
     JTableHeaderTemplateDirective,
     JButtonComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-table variant="gridlines" filterDisplay="row" [columns]="columns" [value]="rows">
       <ng-template [jTableHeader]="columns[0]" let-column>

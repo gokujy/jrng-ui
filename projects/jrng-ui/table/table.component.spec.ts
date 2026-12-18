@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import {
@@ -11,6 +11,7 @@ import {
 
 @Component({
   imports: [JTableComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-table
       caption="Records"
@@ -75,6 +76,7 @@ class TableHostComponent {
 
 @Component({
   imports: [JTableComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-table [columns]="columns" [value]="rows" selectionMode="radio" editMode="row" />
     <j-table [columns]="columns" [value]="rows" selectionMode="radio" editMode="row" />

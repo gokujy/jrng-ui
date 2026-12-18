@@ -1,10 +1,17 @@
-import { Component, TemplateRef, ViewChild, ViewContainerRef } from '@angular/core';
+import {
+  Component,
+  TemplateRef,
+  ViewChild,
+  ViewContainerRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { JTemplatePortal } from 'jrng-ui/portal';
 import { JPopoutComponent } from './popout.component';
 
 @Component({
   imports: [JPopoutComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-template #content>Customer detail</ng-template>
     <j-popout #popout inline ariaLabel="Inline customer detail" />

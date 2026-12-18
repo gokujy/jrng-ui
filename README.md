@@ -5,7 +5,7 @@
 [![build](https://github.com/gokujy/jrng-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/gokujy/jrng-ui/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/jrng-ui.svg)](LICENSE)
 [![GitHub issues](https://img.shields.io/github/issues/gokujy/jrng-ui.svg)](https://github.com/gokujy/jrng-ui/issues)
-[![Angular 21.2](https://img.shields.io/badge/Angular-21.2%20verified-DD0031.svg)](#angular-compatibility)
+[![Angular 22](https://img.shields.io/badge/Angular-22%20verified-DD0031.svg)](#angular-compatibility)
 
 **JRNG UI — A modern Angular component library for admin panels, dashboards and business applications.**
 
@@ -71,7 +71,8 @@ Only versions exercised by the project build and test workflow are listed.
 
 | JRNG UI version | Supported Angular versions |
 | --------------- | -------------------------- |
-| 0.1.2 (current) | Angular 21.2.x             |
+| 0.2.0 (current) | Angular 22.x               |
+| 0.1.2           | Angular 21.2.x             |
 
 Required runtime peers are Angular common, core, forms, and platform-browser. Router and Chart.js are optional peers for features that use them; Tour Guide is native JRNG UI.
 
