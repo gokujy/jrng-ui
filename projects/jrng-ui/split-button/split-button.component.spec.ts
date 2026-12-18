@@ -1,10 +1,11 @@
-import { Component, signal, ViewChild } from '@angular/core';
+import { Component, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { JMenuItem } from 'jrng-ui/menu';
 import { JSplitButtonComponent, JSplitButtonItemDirective } from './split-button.component';
 
 @Component({
   imports: [JSplitButtonComponent, JSplitButtonItemDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-split-button
       label="Save customer"

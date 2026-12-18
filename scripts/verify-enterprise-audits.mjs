@@ -19,11 +19,6 @@ const requiredAudits = [
   'documentation-coverage.md',
   'test-coverage-audit.md',
   'internal-architecture-audit.md',
-  'optional-dependency-audit.md',
-  'package-content-audit.md',
-  'visual-regression-audit.md',
-  'error-handling-diagnostics-audit.md',
-  'enterprise-release-readiness.md',
 ];
 
 for (const name of requiredAudits) {

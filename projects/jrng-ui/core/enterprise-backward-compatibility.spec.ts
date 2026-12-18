@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TestBed } from '@angular/core/testing';
 import { JButtonComponent } from 'jrng-ui/button';
@@ -47,6 +47,7 @@ import { JEditorComponent } from 'jrng-ui/editor';
     JTooltipDirective,
     JEditorComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-card>
       <j-button label="Save" (onClick)="activated = true" />

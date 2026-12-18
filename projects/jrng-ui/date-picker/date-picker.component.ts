@@ -1182,7 +1182,7 @@ export class JDatePickerComponent implements ControlValueAccessor {
 
     return Array.from({ length: 42 }, (_, index) => {
       const date = addDays(start, index);
-      let selected = false;
+      let selected: boolean;
       let isRangeStart = false;
       let isRangeEnd = false;
       let inRange = false;

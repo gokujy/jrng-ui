@@ -196,7 +196,8 @@ function verifySizeBudgets(report) {
   const maximumPackedBytes = 900_000;
   const maximumUnpackedBytes = 6_000_000;
   const maximumFileCount = 450;
-  const maximumFileBytes = 310_000;
+  // The table bundle is the largest file (about 368 kB with Angular 22; 0.1.2 shipped 392 kB).
+  const maximumFileBytes = 400_000;
 
   if (report.size > maximumPackedBytes) {
     fail(`Packed size ${report.size} exceeds ${maximumPackedBytes} bytes.`);

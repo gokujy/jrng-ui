@@ -1,10 +1,11 @@
-import { Component, reflectComponentType } from '@angular/core';
+import { Component, reflectComponentType, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JKanbanColumn, JKanbanComponent, JKanbanMoveEvent } from './kanban.component';
 
 @Component({
   imports: [JKanbanComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-kanban [value]="columns" (reorder)="move = $event" />`,
 })
 class KanbanHostComponent {

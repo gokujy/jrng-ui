@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JTableColumn } from 'jrng-ui/table';
@@ -12,6 +12,7 @@ interface FileData {
 
 @Component({
   imports: [JTreeTableComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-tree-table
       ariaLabel="Files"

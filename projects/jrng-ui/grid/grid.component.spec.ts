@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { JGridColumnComponent } from './grid-column.component';
 import { JGridRowComponent } from './grid-row.component';
@@ -6,6 +6,7 @@ import { JGridComponent } from './grid.component';
 
 @Component({
   imports: [JGridComponent, JGridRowComponent, JGridColumnComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-grid fixed [columns]="12" gap="lg" rowGap="xl" styleClass="workspace-grid">
       <j-row justify="between" align="center" columnGap="md">

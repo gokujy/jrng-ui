@@ -1,9 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { JSpeedDialAction, JSpeedDialComponent } from './speed-dial.component';
 
 @Component({
   imports: [JSpeedDialComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-speed-dial
       [actions]="actions"

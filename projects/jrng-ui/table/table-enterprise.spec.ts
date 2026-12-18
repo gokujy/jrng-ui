@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { JTableComponent } from './table.component';
 import { JTableColumn } from './table.types';
 
 @Component({
   imports: [JTableComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-table [columns]="columns" [value]="rows" [paginator]="false">
       <ng-template #jTableCaption let-table="table">

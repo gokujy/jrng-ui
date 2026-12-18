@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { JAnchorComponent, JAnchorLink } from './anchor.component';
 
 @Component({
   imports: [JAnchorComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-anchor
       [links]="links"

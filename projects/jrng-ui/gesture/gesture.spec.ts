@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { JPanDirective, JSwipeDirective, JZoomDirective } from './gesture';
 
 @Component({
   imports: [JSwipeDirective, JPanDirective, JZoomDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       jSwipe

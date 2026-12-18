@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { JTextExpandComponent } from 'jrng-ui/text-expand';
 
 @Component({
   selector: 'app-text-expand-basic-demo',
   imports: [JTextExpandComponent],
   templateUrl: './text-expand-basic-demo.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './text-expand-basic-demo.component.scss',
 })
 export class TextExpandBasicDemoComponent {

@@ -6,12 +6,7 @@ const angular = require('angular-eslint');
 module.exports = tseslint.config(
   {
     // Global ignores. Build output and generated public-api barrels are not linted.
-    ignores: [
-      'dist/**',
-      'coverage/**',
-      '.angular/**',
-      'node_modules/**',
-    ],
+    ignores: ['dist/**', 'coverage/**', '.angular/**', 'node_modules/**'],
   },
   {
     files: ['**/*.ts'],
@@ -45,6 +40,14 @@ module.exports = tseslint.config(
       '@typescript-eslint/prefer-function-type': 'warn',
       '@typescript-eslint/no-unused-vars': 'warn',
       'no-useless-escape': 'warn',
+    },
+  },
+  {
+    // Angular 22 made OnPush the default. Test hosts, docs demos and the SSR smoke app
+    // mutate plain fields, so the v22 migration kept them on Eager change detection.
+    files: ['**/*.spec.ts', 'projects/docs/src/app/demos/**/*.ts', 'projects/ssr-smoke/**/*.ts'],
+    rules: {
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
     },
   },
   {

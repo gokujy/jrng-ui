@@ -1,10 +1,11 @@
-import { Component, reflectComponentType, signal } from '@angular/core';
+import { Component, reflectComponentType, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JSplitterComponent, JSplitterPanelComponent } from './splitter.component';
 
 @Component({
   imports: [JSplitterComponent, JSplitterPanelComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-splitter
     [disabled]="disabled()"
     [readOnly]="readOnly()"

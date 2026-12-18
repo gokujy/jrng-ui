@@ -116,11 +116,12 @@ function declarationSignatures(declaration, className) {
     const text = requireText(declarationPath);
     const start = text.search(new RegExp(`declare class ${escapeRegExp(className)}\\b`));
     if (start < 0) return [];
-    const end = text.indexOf('\ndeclare ', start + 10);
+    // A class body in a declaration file ends at the first unindented closing brace.
+    const end = text.indexOf('\n}', start);
     return text
       .slice(start, end < 0 ? text.length : end)
       .split('\n')
-      .map((line) => line.trim())
+      .map((line) => line.trim().replace(/import\("@angular\/core"\)\./g, ''))
       .filter(
         (line) => /^(?:readonly\s+)?[A-Za-z_$][\w$]*(?:\??:|\()/.test(line) && !line.includes('ɵ'),
       )

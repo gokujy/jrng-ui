@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JIconComponent } from 'jrng-ui/icon';
@@ -6,6 +6,7 @@ import { JIconFieldComponent } from './icon-field.component';
 
 @Component({
   imports: [JIconFieldComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-icon-field
       prefixIcon="search"

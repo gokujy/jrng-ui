@@ -5,7 +5,7 @@
     }
   },
   "dependencies": {
-    "jrng-ui/core": "0.1.2",
-    "jrng-ui/editor": "0.1.2"
+    "jrng-ui/core": "0.2.0",
+    "jrng-ui/editor": "0.2.0"
   }
 }

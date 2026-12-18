@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JCardComponent, JCardVariant } from './card.component';
 
 @Component({
   imports: [JCardComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-card [header]="title" [subheader]="subtitle" [variant]="variant" [interactive]="clickable">
       <div jCardHeader>Custom header</div>

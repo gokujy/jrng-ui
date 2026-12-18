@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { JIntersectionObserverDirective, JResizeObserverDirective } from './observer-directives';
 
 @Component({
   standalone: true,
   imports: [JIntersectionObserverDirective, JResizeObserverDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<div jResizeObserver jIntersectionObserver></div>',
 })
 class ObserverFixture {}

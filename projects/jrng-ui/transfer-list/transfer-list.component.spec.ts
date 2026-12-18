@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JTransferListComponent } from './transfer-list.component';
 
 @Component({
   imports: [JTransferListComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-transfer-list [filter]="true" [source]="source" [target]="target" />`,
 })
 class TransferListHostComponent {

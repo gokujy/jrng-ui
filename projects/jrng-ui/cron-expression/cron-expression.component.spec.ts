@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -7,6 +7,7 @@ import { JCronExpressionComponent } from './cron-expression.component';
 
 @Component({
   imports: [ReactiveFormsModule, JCronExpressionComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-cron-expression
     [formControl]="control"
     [readonly]="readonly"

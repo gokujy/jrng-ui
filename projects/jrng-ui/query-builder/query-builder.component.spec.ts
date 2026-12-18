@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -27,6 +27,7 @@ const initial = jCreateQueryGroup('root', 'and', [
 
 @Component({
   imports: [ReactiveFormsModule, JQueryBuilderComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-query-builder
       [fields]="fields"

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import {
@@ -11,6 +11,7 @@ import {
 
 @Component({
   imports: [JAccordionComponent, JAccordionPanelComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-accordion [variant]="variant" [activeIndex]="0">
     <j-accordion-panel header="Details">Long account details</j-accordion-panel>
     <j-accordion-panel header="Locked" disabled>Unavailable</j-accordion-panel>
@@ -27,6 +28,7 @@ class AccordionVariantHost {
     JAccordionHeaderComponent,
     JAccordionContentComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-accordion [(value)]="activeValue">
     <j-accordion-panel value="profile">
       <j-accordion-header>Profile settings</j-accordion-header>
@@ -41,6 +43,7 @@ class AccordionCompositionHost {
 
 @Component({
   imports: [JAccordionComponent, JAccordionPanelComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-accordion [(value)]="activeValue">
     <j-accordion-panel value="first" header="First">First content</j-accordion-panel>
     @if (showExtra) {

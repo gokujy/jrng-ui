@@ -1,10 +1,11 @@
-import { Component, reflectComponentType } from '@angular/core';
+import { Component, reflectComponentType, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { JTreeComponent, JTreeNode } from './tree.component';
 
 @Component({
   imports: [JTreeComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-tree
       ariaLabel="Files"

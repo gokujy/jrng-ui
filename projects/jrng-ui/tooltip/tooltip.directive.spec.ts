@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -7,6 +7,7 @@ import { JTooltipDirective } from './tooltip.directive';
 @Component({
   standalone: true,
   imports: [JTooltipDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<button jTooltip="Hello" tooltipPosition="top">x</button>',
 })
 class HostComponent {}
@@ -14,6 +15,7 @@ class HostComponent {}
 @Component({
   standalone: true,
   imports: [JTooltipDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<button jTooltip="Nope" [tooltipDisabled]="true">x</button>',
 })
 class DisabledHostComponent {}

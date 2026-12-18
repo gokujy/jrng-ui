@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -6,6 +6,7 @@ import { JRadioComponent } from './radio.component';
 
 @Component({
   imports: [FormsModule, JRadioComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <j-radio name="plan" label="Starter" value="starter" [(ngModel)]="plan" />
     <j-radio name="plan" label="Pro" value="pro" [(ngModel)]="plan" />

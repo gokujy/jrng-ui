@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, Validators } from '@angular/forms';
 import { JValidationMessageComponent } from './validation-message.component';
 
 @Component({
   imports: [JValidationMessageComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-validation-message
     [control]="control"
     [submitted]="submitted()"

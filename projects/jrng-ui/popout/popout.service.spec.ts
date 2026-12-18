@@ -1,11 +1,15 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { JComponentPortal, JDomPortal } from 'jrng-ui/portal';
 import { J_POPOUT_REF, JPopoutRef } from './popout-ref';
 import { JPopoutService } from './popout.service';
 import { J_POPOUT_WINDOW_ADAPTER, JPopoutWindowAdapter } from './popout.types';
 
-@Component({ selector: 'j-popout-test-content', template: 'Customer monitoring panel' })
+@Component({
+  selector: 'j-popout-test-content',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: 'Customer monitoring panel',
+})
 class PopoutContentComponent {
   readonly popoutRef = inject(J_POPOUT_REF);
 }

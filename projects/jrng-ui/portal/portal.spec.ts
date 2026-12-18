@@ -1,4 +1,10 @@
-import { Component, TemplateRef, ViewChild, ViewContainerRef } from '@angular/core';
+import {
+  Component,
+  TemplateRef,
+  ViewChild,
+  ViewContainerRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
   JComponentPortal,
@@ -9,11 +15,16 @@ import {
   JTemplatePortal,
 } from './portal';
 
-@Component({ selector: 'j-portal-test-content', template: 'Dynamic customer toolbar' })
+@Component({
+  selector: 'j-portal-test-content',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: 'Dynamic customer toolbar',
+})
 class PortalContentComponent {}
 
 @Component({
   imports: [JPortalOutletDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-template #content>Customer detail</ng-template>
     <ng-container jPortalOutlet #outlet="jPortalOutlet" />

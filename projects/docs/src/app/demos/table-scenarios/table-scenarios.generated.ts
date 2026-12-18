@@ -1,4 +1,4 @@
-import { Component, input, Type } from '@angular/core';
+import { Component, input, Type, ChangeDetectionStrategy } from '@angular/core';
 import { JButtonComponent } from 'jrng-ui/button';
 import { JAvatarComponent } from 'jrng-ui/avatar';
 import { JBadgeComponent } from 'jrng-ui/badge';
@@ -92,6 +92,7 @@ const TABLE_DEMO_STYLES = `
   imports: TABLE_DEMO_IMPORTS.basic,
   template:
     '<j-table [value]="scenario().includes(\'empty-state\') || scenario().includes(\'loading-state\') ? [] : rows.slice(0, 5)" [columns]="scenario().includes(\'responsive\') || scenario().includes(\'dynamic\') ? wideColumns : scenario().includes(\'conditional-cell\') ? conditionalColumns : columns" [density]="scenario().includes(\'small\') || scenario().includes(\'compact\') ? \'compact\' : scenario().includes(\'large\') ? \'spacious\' : \'comfortable\'" [variant]="scenario().includes(\'grid-lines\') ? \'gridlines\' : scenario().includes(\'striped\') ? \'striped\' : \'standard\'" [responsiveMode]="scenario().includes(\'responsive\') ? \'stack\' : \'scroll\'" [rowClass]="scenario().includes(\'conditional-row\') ? rowClass : null" [loading]="scenario().includes(\'loading-state\')" [caption]="scenario()" selectionMode="none" [paginator]="false" [showGlobalFilter]="false" [showColumnManager]="false" [showExport]="false" [maximizable]="false">\n  <ng-template jTableHeader="customer" let-column>{{ column.header }} / account</ng-template>\n  <ng-template jTableCell="status" let-value="formattedValue"><strong>{{ value }}</strong></ng-template>\n  <ng-template #jTableFooter><tr><td [attr.colspan]="columns.length"><strong>Recent order total</strong></td></tr></ng-template>\n  <ng-template jTableEmpty let-state><div class="j-table-demo__detail"><strong>No customers available</strong><span>State: {{ state }}</span></div></ng-template>\n  <ng-template jTableLoading let-variant><div class="j-table-demo__detail" role="status">Preparing {{ variant }} rows…</div></ng-template>\n</j-table>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class BasicTableScenariosComponent extends TableScenarioState {
@@ -103,6 +104,7 @@ export class BasicTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.pagination,
   template:
     '<div class="j-table-demo__controls"><j-button label="Page 1" (onClick)="table.goToPage(1)" /><j-button label="Page 3" variant="outlined" (onClick)="table.goToPage(3)" /><j-button label="Reset" variant="text" (onClick)="table.resetPagination()" /></div>\n<j-table #table [value]="scenario().includes(\'server-side\') ? serverRows : rows" [columns]="columns" [rows]="3" [rowsPerPageOptions]="[3, 5, 10]" [dataMode]="scenario().includes(\'server-side\') ? \'lazy\' : \'client\'" [totalRecords]="rows.length" (lazyLoad)="onLazyLoad($event)" [showGlobalFilter]="scenario().includes(\'filtering\')" [showCurrentPageReport]="true" [showFirstLastPageButtons]="true" [showColumnManager]="false" [showExport]="false" [maximizable]="false" [sortField]="scenario().includes(\'sorting\') ? \'total\' : \'\'" [sortOrder]="scenario().includes(\'sorting\') ? -1 : 0" (pageChange)="onPage($event)" />\n<p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class PaginationTableScenariosComponent extends TableScenarioState {
@@ -114,6 +116,7 @@ export class PaginationTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.sorting,
   template:
     '<div class="j-table-demo__controls"><j-button label="Sort total descending" (onClick)="table.sortBy(\'total\', -1)" /><j-button label="Clear sort" variant="outlined" (onClick)="table.clearSort()" /></div>\n<j-table #table [value]="rows" [columns]="columns" [sortMode]="scenario().includes(\'multiple\') ? \'multiple\' : \'single\'" [sortField]="scenario().includes(\'default\') || scenario().includes(\'descending\') ? \'total\' : \'\'" [sortOrder]="scenario().includes(\'default\') || scenario().includes(\'descending\') ? -1 : 0" [removableSort]="!scenario().includes(\'ascending-and-descending\')" [paginator]="scenario().includes(\'pagination\')" [rows]="5" [filterDisplay]="scenario().includes(\'filtering\') ? \'row\' : \'none\'" [showGlobalFilter]="false" [showColumnManager]="false" [showExport]="false" [maximizable]="false" (sortChange)="onSort($event)" />\n<p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class SortingTableScenariosComponent extends TableScenarioState {
@@ -125,6 +128,7 @@ export class SortingTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.filtering,
   template:
     '<div class="j-table-demo__controls"><j-button label="Approved only" (onClick)="table.filter(\'status\', \'Approved\', \'equals\')" /><j-button label="Clear filters" variant="outlined" (onClick)="table.resetFilters()" /></div>\n<j-table #table [value]="scenario().includes(\'server-side\') ? serverRows : rows" [columns]="columns" [filterDisplay]="scenario().includes(\'filter-menu\') ? \'menu\' : \'row\'" [showGlobalFilter]="scenario().includes(\'global-search\')" [dataMode]="scenario().includes(\'server-side\') ? \'lazy\' : \'client\'" [totalRecords]="rows.length" (lazyLoad)="onLazyLoad($event)" [paginator]="scenario().includes(\'pagination\')" [rows]="5" [showColumnManager]="false" [showExport]="false" [maximizable]="false">\n  <ng-template jTableFilter="customer" let-apply="apply"><j-input label="Customer" placeholder="Filter customer" (valueChange)="apply($event)" /></ng-template>\n  <ng-template jTableFilter="total" let-apply="apply"><j-input-number label="Minimum total" (valueChange)="apply($event)" /></ng-template>\n  <ng-template jTableFilter="status" let-apply="apply"><j-select label="Status" [options]="statusOptions" (valueChange)="apply($event)" /></ng-template>\n  <ng-template jTableFilter="date" let-apply="apply"><j-date-picker label="Joined date" (valueChange)="apply($event)" /></ng-template>\n  <ng-template jTableFilter="active" let-apply="apply"><j-checkbox label="Active only" (valueChange)="apply($event)" /></ng-template>\n</j-table>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class FilteringTableScenariosComponent extends TableScenarioState {
@@ -136,6 +140,7 @@ export class FilteringTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.selection,
   template:
     '<div class="j-table-demo__controls"><j-button label="Select first two" (onClick)="table.selectRows(rows.slice(0, 2))" /><j-button label="Clear selection" variant="outlined" (onClick)="table.clearSelection()" /></div>\n<j-table #table [value]="rows.slice(0, 6)" [columns]="columns" [selectionMode]="scenario().includes(\'single\') || scenario().includes(\'row-click\') ? \'single\' : scenario().includes(\'radio\') ? \'radio\' : \'checkbox\'" [selection]="selection" [rowSelectable]="scenario().includes(\'disabled\') || scenario().includes(\'conditional\') ? rowSelectable : null" (selectionChange)="onSelection($event)" (rowSelect)="eventMessage = \'Row selected.\'" (rowUnselect)="eventMessage = \'Row unselected.\'" (selectAllChange)="eventMessage = \'Select-all changed.\'" [paginator]="false" [showGlobalFilter]="false" [showColumnManager]="false" [showExport]="false" [maximizable]="false" />\n<p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class SelectionTableScenariosComponent extends TableScenarioState {
@@ -147,6 +152,7 @@ export class SelectionTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.expansion,
   template:
     '<div class="j-table-demo__controls"><j-button label="Expand all" (onClick)="table.expandAllRows()" /><j-button label="Collapse all" variant="outlined" (onClick)="table.collapseAllRows()" /></div>\n<j-table #table [value]="rows" [columns]="columns" expandableRows rowKey="id" [expandedRowKeys]="expandedKeys" (expandedRowKeysChange)="expandedKeys = $event" (rowExpand)="eventMessage = \'Row expanded.\'" (rowCollapse)="eventMessage = \'Row collapsed.\'" [paginator]="scenario().includes(\'pagination\')" [rows]="5" [filterDisplay]="scenario().includes(\'filtering\') ? \'row\' : \'none\'" [showGlobalFilter]="false" [showColumnManager]="false" [showExport]="false" [maximizable]="false">\n  <ng-template #jTableExpandedRow let-row><j-card header="Customer details"><div class="j-table-demo__detail"><span>{{ row.product }}</span><strong>{{ row.email }}</strong></div></j-card></ng-template>\n</j-table><p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class ExpansionTableScenariosComponent extends TableScenarioState {
@@ -158,6 +164,7 @@ export class ExpansionTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.editing,
   template:
     '<p class="j-table-demo__status">Double-click to edit. Cell mode uses Enter/Escape; row mode uses Save/Cancel or Ctrl+Enter/Escape.</p>\n<j-table [value]="rows.slice(0, 6)" [columns]="columns" [editMode]="scenario().includes(\'row-editing\') || scenario().includes(\'multiple-fields\') ? \'row\' : \'cell\'" [selectionMode]="scenario().includes(\'selection\') ? \'single\' : \'none\'" (cellEditSave)="onCellEdit($event)" (rowEditSave)="onRowEdit($event)" (editValidationError)="eventMessage = $event.error" selectionMode="none" [paginator]="false" [showGlobalFilter]="false" [showColumnManager]="false" [showExport]="false" [maximizable]="false" />\n<p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class EditingTableScenariosComponent extends TableScenarioState {
@@ -169,6 +176,7 @@ export class EditingTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.grouping,
   template:
     '<div class="j-table-demo__controls"><j-button label="Expand groups" (onClick)="table.expandAllGroups()" /><j-button label="Collapse groups" variant="outlined" (onClick)="table.collapseAllGroups()" /></div>\n<j-table #table [value]="rows" [columns]="scenario().includes(\'rowspan\') ? groupedColumns : columns" [groupRowsBy]="scenario().includes(\'rowspan\') ? \'\' : \'department\'" [collapsibleRowGroups]="!scenario().includes(\'rowspan\')" (rowGroupToggle)="eventMessage = \'Group expansion changed.\'" selectionMode="none" [paginator]="false" [showGlobalFilter]="false" [showColumnManager]="false" [showExport]="false" [maximizable]="false">\n  <ng-template #jTableGroupHeader let-value="value"><strong>{{ value }}</strong></ng-template>\n  <ng-template #jTableGroupFooter let-value="value"><span>{{ value }} subtotal</span></ng-template>\n</j-table><p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class GroupingTableScenariosComponent extends TableScenarioState {
@@ -180,6 +188,7 @@ export class GroupingTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.columns,
   template:
     '<j-table [value]="rows.slice(0, 6)" [columns]="wideColumns" [columnGroups]="scenario().includes(\'group\') || scenario().includes(\'header\') ? columnGroups : []" [resizableColumns]="scenario().includes(\'resizing\')" [columnResizeMode]="scenario().includes(\'fit-mode\') ? \'fit\' : \'expand\'" scrollHeight="18rem" [reorderableColumns]="scenario().includes(\'reordering\')" [showGlobalFilter]="false" showColumnManager [showExport]="false" [maximizable]="false" />',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class ColumnsTableScenariosComponent extends TableScenarioState {
@@ -191,6 +200,7 @@ export class ColumnsTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.reorder,
   template:
     '<p class="j-table-demo__status">Use the drag handle or the labelled Move Up/Down buttons. Alt+Arrow also works from a focused row.</p>\n<j-table [value]="rows.slice(0, 7)" [columns]="columns" reorderableRows [rowReorderable]="rowReorderable" [selectionMode]="scenario().includes(\'selection\') ? \'checkbox\' : \'none\'" [paginator]="scenario().includes(\'pagination\')" [rows]="4" (rowReorder)="onRowReorder($event)" [showGlobalFilter]="false" [showColumnManager]="false" [showExport]="false" [maximizable]="false" /><p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class ReorderTableScenariosComponent extends TableScenarioState {
@@ -202,6 +212,7 @@ export class ReorderTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.scrolling,
   template:
     "@if (scenario() === 'scrolling-horizontal') {\n  <p class=\"j-table-demo__scroll-note\">Horizontal scrolling activates when the combined column width exceeds the available table container. Define a minimum width for the table or individual columns to prevent columns from becoming too narrow.</p>\n}\n<div [class.j-table-demo__flex-scroll]=\"scenario().includes('flexible')\">\n  <j-table\n    [value]=\"scenario() === 'scrolling-horizontal' ? horizontalRows : rows\"\n    [columns]=\"scenario() === 'scrolling-horizontal' ? horizontalColumns : wideColumns\"\n    [scrollable]=\"true\"\n    [scrollHeight]=\"scenario() === 'scrolling-horizontal' ? '' : scenario().includes('flexible') ? 'flex' : '18rem'\"\n    [tableStyle]=\"scenario() === 'scrolling-horizontal' || scenario().includes('horizontal-and-vertical') ? { 'min-width': '110rem' } : null\"\n    [paginator]=\"scenario().includes('pagination')\"\n    [rows]=\"5\"\n    [frozenRows]=\"scenario().includes('frozen-rows')\"\n    [lockedRowKeys]=\"scenario().includes('frozen-rows') ? ['1'] : []\"\n    [columnGroups]=\"scenario().includes('grouped-columns') ? columnGroups : []\"\n    [showGlobalFilter]=\"false\"\n    [showColumnManager]=\"false\"\n    [showExport]=\"false\"\n    [maximizable]=\"false\"\n    scrollLabel=\"Customer table\"\n  />\n</div>",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class ScrollingTableScenariosComponent extends TableScenarioState {
@@ -213,6 +224,7 @@ export class ScrollingTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.virtual,
   template:
     "<j-table [value]=\"scenario().includes('placeholders') ? virtualRows.slice(0, 4) : scenario().includes('lazy') ? virtualRows.slice(0, 25) : virtualRows\" [columns]=\"columns\" virtualScroll [virtualItemSize]=\"44\" scrollHeight=\"22rem\" [dataMode]=\"scenario().includes('lazy') || scenario().includes('placeholders') ? 'virtual' : 'client'\" [totalRecords]=\"virtualRows.length\" [selectionMode]=\"scenario().includes('selection') ? 'checkbox' : 'none'\" [filterDisplay]=\"scenario().includes('filtering') ? 'row' : 'none'\" [sortField]=\"scenario().includes('sorting') ? 'total' : ''\" [sortOrder]=\"scenario().includes('sorting') ? -1 : 0\" [paginator]=\"false\" [showGlobalFilter]=\"false\" [showColumnManager]=\"false\" [showExport]=\"false\" [maximizable]=\"false\" />",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class VirtualTableScenariosComponent extends TableScenarioState {
@@ -224,6 +236,7 @@ export class VirtualTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.states,
   template:
     '<j-table [value]="scenario().includes(\'empty\') || scenario().includes(\'error\') || scenario().includes(\'retry\') ? [] : rows.slice(0, 5)" [columns]="columns" [loading]="scenario().includes(\'loading\')" [loadingVariant]="scenario().includes(\'overlay\') ? \'overlay\' : \'skeleton\'" [globalFilter]="scenario().includes(\'no-filter-results\') ? \'no-match\' : \'\'" [errorState]="scenario().includes(\'error\') || scenario().includes(\'retry\') ? true : null" emptyActionLabel="Retry" (emptyAction)="retry()" selectionMode="none" [paginator]="false" [showGlobalFilter]="false" [showColumnManager]="false" [showExport]="false" [maximizable]="false">\n  <ng-template jTableEmpty><div class="j-table-demo__detail"><img src="/assets/images/empty-state-search.webp" alt="Document with a magnifying glass" width="180" height="120" /><strong>Nothing here yet</strong><span>Create the first order or retry loading.</span></div></ng-template>\n</j-table><p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class StatesTableScenariosComponent extends TableScenarioState {
@@ -235,6 +248,7 @@ export class StatesTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.export,
   template:
     '<j-table [value]="rows" [columns]="actionColumns" [selectionMode]="scenario().includes(\'selected\') ? \'checkbox\' : \'none\'" [selection]="selection" (selectionChange)="selection = $event" [exportConfig]="{ rows: scenario().includes(\'selected\') ? \'selected\' : scenario().includes(\'visible\') ? \'visible\' : scenario().includes(\'filtered\') ? \'filtered\' : \'all\', filename: \'jrng-customers.csv\', visibleColumnsOnly: true }" [loading]="scenario().includes(\'loading\')" (export)="onExport($event)" [paginator]="true" [rows]="5" [showGlobalFilter]="false" [showColumnManager]="false" showExport [maximizable]="false" /><p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class ExportTableScenariosComponent extends TableScenarioState {
@@ -246,6 +260,7 @@ export class ExportTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.stateful,
   template:
     '<div class="j-table-demo__controls"><j-button label="Clear saved state" (onClick)="table.clearState()" /><j-button label="Restore defaults" variant="outlined" (onClick)="table.resetTableState()" /></div>\n<j-table #table [value]="rows" [columns]="columns" [stateKey]="\'jrng-\' + scenario()" [stateStorage]="scenario().includes(\'session-storage\') ? \'session\' : \'local\'" [restoreSelection]="scenario().includes(\'selection\')" expandableRows [paginator]="true" [rows]="5" filterDisplay="row" [showGlobalFilter]="true" showColumnManager [showExport]="false" [maximizable]="false" />',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class StatefulTableScenariosComponent extends TableScenarioState {
@@ -257,6 +272,7 @@ export class StatefulTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.actions,
   template:
     '<j-table [value]="rows.slice(0, 6)" [columns]="actionColumns" (action)="onAction($event)" (contextMenu)="eventMessage = \'Row context menu requested.\'" (headerContextMenu)="eventMessage = \'Header context menu requested.\'" selectionMode="none" [paginator]="false" [showGlobalFilter]="false" [showColumnManager]="false" [showExport]="false" [maximizable]="false">\n  <ng-template jTableActions="id" let-row><j-button icon="eye" actionDisplay="icon" ariaLabel="View order" title="View order" jTooltip="View order" (onClick)="eventMessage = \'View \' + row[\'code\']" /></ng-template>\n</j-table><p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class ActionsTableScenariosComponent extends TableScenarioState {
@@ -268,6 +284,7 @@ export class ActionsTableScenariosComponent extends TableScenarioState {
   imports: TABLE_DEMO_IMPORTS.advanced,
   template:
     '<j-table\n  [value]="enterpriseRows"\n  [columns]="enterpriseColumns"\n  [config]="enterpriseTableConfig"\n  variant="enterprise"\n  scrollHeight="clamp(18rem, calc(100dvh - var(--j-app-header-height, 4rem) - var(--j-app-footer-height, 0rem) - 13.5rem), 34rem)"\n  [tableStyle]="{ \'min-width\': \'92rem\' }"\n  [hover]="true"\n  sortField="id"\n  [sortOrder]="-1"\n  (refresh)="eventMessage = \'Requests refreshed.\'"\n>\n  <ng-template #jTableCaption let-table="table">\n    <span class="j-table-demo__caption-actions">\n      <j-button icon="settings" actionDisplay="icon" size="sm" severity="info" ariaLabel="Table config" title="Table config" (onClick)="table.handleToolbarAction({ key: \'columns\' })" />\n      <j-button [icon]="table.maximized ? \'minimize\' : \'maximize\'" actionDisplay="icon" size="sm" severity="secondary" [ariaLabel]="table.maximized ? \'Minimize table\' : \'Maximize table\'" [title]="table.maximized ? \'Minimize table\' : \'Maximize table\'" [ariaPressed]="table.maximized" (onClick)="table.handleToolbarAction({ key: \'fullscreen\' })" />\n      <j-button icon="filter" actionDisplay="icon" size="sm" severity="info" ariaLabel="Toggle filters" title="Toggle filters" (onClick)="table.handleToolbarAction({ key: \'filters\' })" />\n      @if (table.activeFilterItems.length) {\n        <j-button icon="close" actionDisplay="icon" size="sm" severity="danger" ariaLabel="Clear filters" title="Clear filters" (onClick)="table.resetFilters()" />\n      }\n      <j-button icon="refresh" actionDisplay="icon" size="sm" severity="info" ariaLabel="Refresh table" title="Refresh table" (onClick)="eventMessage = \'Requests refreshed.\'" />\n      <j-button icon="download" actionDisplay="icon" size="sm" severity="success" ariaLabel="Export table" title="Export table" (onClick)="table.exportCSV()" />\n    </span>\n  </ng-template>\n  <ng-template jTableCell="requesterName" let-row>\n    <span class="j-table-demo__customer">\n      <j-avatar [initials]="initials($any(row)[\'requesterName\'])" [ariaLabel]="$any(row)[\'requesterName\']" size="sm" />\n      <span class="j-table-demo__customer-copy">\n        <strong>{{ $any(row)[\'requesterName\'] }}</strong>\n        <small>{{ $any(row)[\'requesterCode\'] }}</small>\n      </span>\n    </span>\n  </ng-template>\n  <ng-template jTableCell="units" let-value="formattedValue"><j-badge [value]="value" variant="soft" size="md" /></ng-template>\n  <ng-template jTableCell="reviewers" let-row>\n    <span class="j-table-demo__approval">\n      @for (reviewer of $any(row)[\'reviewers\'].split(\', \'); track reviewer) {\n        <j-avatar [initials]="initials(reviewer)" [ariaLabel]="reviewer" size="sm" />\n      }\n    </span>\n  </ng-template>\n  <ng-template jTableCell="status" let-value="formattedValue">\n    <j-badge [value]="value" [severity]="statusSeverity(value)" variant="soft" size="md" />\n  </ng-template>\n  <ng-template jTableActions="actions" let-row>\n    <span class="j-table-demo__row-actions">\n      @if ($any(row)[\'status\'] !== \'Approved\') {\n        <j-button icon="check" actionDisplay="icon" size="sm" variant="text" severity="success" [ariaLabel]="\'Complete \' + $any(row)[\'requesterName\']" title="Complete request" (onClick)="eventMessage = \'Complete \' + $any(row)[\'requesterName\']" />\n      }\n      <j-action-menu popup [actions]="requestMenuActions($any(row))" [row]="$any(row)" ariaLabel="Request actions" triggerLabel="Open request actions" (action)="onAction($event)" />\n    </span>\n  </ng-template>\n</j-table><p class="j-table-demo__status" role="status" aria-live="polite">{{ eventMessage }}</p>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [TABLE_DEMO_STYLES],
 })
 export class AdvancedTableScenariosComponent extends TableScenarioState {

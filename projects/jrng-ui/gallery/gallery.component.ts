@@ -405,7 +405,7 @@ export class JGalleryComponent {
   }
 
   handleThumbnailKeydown(event: KeyboardEvent, index: number): void {
-    let next = index;
+    let next: number;
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = index + 1;
     else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = index - 1;
     else if (event.key === 'Home') next = 0;

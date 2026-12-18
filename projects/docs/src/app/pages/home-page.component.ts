@@ -67,7 +67,7 @@ interface FooterGroup {
           <div class="docs-home-hero__copy">
             <span class="docs-home-pill">
               <span aria-hidden="true"></span>
-              jrng-ui@0.1.2 · Angular 21
+              jrng-ui@0.2.0 · Angular 22
             </span>
 
             <h1>
@@ -365,7 +365,7 @@ interface FooterGroup {
 
         <section class="docs-home-cta">
           <h2>Start building today.</h2>
-          <p>Free, open source, MIT licensed, and ready for Angular 21 projects.</p>
+          <p>Free, open source, MIT licensed, and ready for Angular 22 projects.</p>
           <div class="docs-cta">
             <a class="docs-btn docs-btn--primary" routerLink="/docs">Read the docs</a>
             <a class="docs-btn docs-btn--ghost" routerLink="/docs/components">Browse components</a>
@@ -549,7 +549,7 @@ export class HomePageComponent {
       icon: 'S',
       tag: 'runtime',
       title: 'Signal-driven & zoneless',
-      text: 'Angular 21 APIs, standalone components, and lean primitives for dense product workflows.',
+      text: 'Angular 22 APIs, standalone components, and lean primitives for dense product workflows.',
       hero: true,
     },
     {

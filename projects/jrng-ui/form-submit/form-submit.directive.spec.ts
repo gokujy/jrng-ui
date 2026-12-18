@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { JFormSubmitDirective, jClearServerErrors } from './form-submit.directive';
 
 @Component({
   imports: [ReactiveFormsModule, JFormSubmitDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<form jFormSubmit [formGroup]="form">
     <input id="name" formControlName="name" />
     <div formArrayName="items"><input formControlName="0" /></div>

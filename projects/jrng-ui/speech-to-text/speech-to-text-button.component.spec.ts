@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   J_SPEECH_RECOGNITION_FACTORY,
@@ -27,6 +27,7 @@ class FakeRecognition implements JSpeechRecognitionLike {
 
 @Component({
   imports: [JSpeechToTextButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<j-speech-to-text-button
     showLabel
     (started)="started = started + 1"

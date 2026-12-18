@@ -123,7 +123,7 @@ function run(command, args, cwd, capture = false) {
   const executable = usesNodeCli ? process.execPath : command;
   const cliArgs =
     command === 'npx'
-      ? [npmCli, 'exec', '--yes', '--package=@angular/cli@21.2.17', '--', ...args]
+      ? [npmCli, 'exec', '--yes', '--package=@angular/cli@22.3.2', '--', ...args]
       : command === 'npm' && npmCli
         ? [npmCli, ...args]
         : args;

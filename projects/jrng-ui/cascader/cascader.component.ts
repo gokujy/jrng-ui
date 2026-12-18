@@ -143,7 +143,7 @@ export class JCascaderOptionDirective {
                 <li role="option" aria-selected="false">
                   <button
                     type="button"
-                    [disabled]="result.at(-1)?.disabled"
+                    [disabled]="!!result.at(-1)?.disabled"
                     (click)="choosePath(result)"
                   >
                     {{ pathLabel(result) }}
