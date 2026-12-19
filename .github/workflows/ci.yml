@@ -80,6 +80,7 @@ jobs:
       - run: npm ci
       - run: npm run verify:package
       - run: npm run verify:consumer
+      - run: npm run generate:enterprise-audits
       - run: npm run verify:visual-manifest
 
   ssr:
